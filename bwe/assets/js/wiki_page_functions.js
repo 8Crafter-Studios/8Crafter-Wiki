@@ -422,16 +422,39 @@ function markDeviceSpecificDownloadButtons() {
     }
 }
 
+async function waitForDownloadButtonsInitialRender() {
+    const initialURI = location.href;
+    for (let i = 0; i < 1000; i++) {
+        if (document.querySelector("button.platform-specific-download-button")) return true;
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        if (location.href !== initialURI) return false;
+    }
+    return false;
+}
+
 if (typeof window.vitepressInitialRoutePath === "string") {
     if (window.vitepressInitialRoutePath === "/bwe/general/downloading") {
-        markDeviceSpecificDownloadButtons();
+        if (document.querySelector("button.platform-specific-download-button")) {
+            markDeviceSpecificDownloadButtons();
+        } else {
+            void waitForDownloadButtonsInitialRender().then(
+                (buttonsRendered) => void (buttonsRendered && markDeviceSpecificDownloadButtons())
+            );
+        }
     }
 } else {
     window.addEventListener(
         "vitepressRedirectInitialized",
         (/** @type {CustomEvent<{ to: string }>} */ event) => {
             if (event.detail.to === "/bwe/general/downloading") {
-                markDeviceSpecificDownloadButtons();
+                if (document.querySelector("button.platform-specific-download-button")) {
+                    markDeviceSpecificDownloadButtons();
+                } else {
+                    void waitForDownloadButtonsInitialRender().then(
+                        (buttonsRendered) =>
+                            void (buttonsRendered && markDeviceSpecificDownloadButtons())
+                    );
+                }
             }
         }
     );
@@ -440,7 +463,14 @@ window.addEventListener(
     "vitepressOnAfterRouteChange",
     (/** @type {CustomEvent<{ to: string }>} */ event) => {
         if (event.detail.to === "/bwe/general/downloading") {
-            markDeviceSpecificDownloadButtons();
+            if (document.querySelector("button.platform-specific-download-button")) {
+                markDeviceSpecificDownloadButtons();
+            } else {
+                void waitForDownloadButtonsInitialRender().then(
+                    (buttonsRendered) =>
+                        void (buttonsRendered && markDeviceSpecificDownloadButtons())
+                );
+            }
         }
     }
 );
