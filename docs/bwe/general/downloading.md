@@ -17,6 +17,208 @@ Downloads with a `.zip` file extension are portable versions and can be run with
 
 NOTE: If you have a Mac with an Apple Silicon CPU, make sure you download the arm64 build. Otherwise if you have an older Mac with an Intel CPU, download the x86_64 build.
 
+## Quick Downloads
+
+<!-- TEMP: This needs to be redone to use tabbed selectors to choose architecture (and for linux, distro). -->
+<!-- TEST -->
+<CardGrid>
+    <Card title="Windows" class="release-card">
+        <div>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'win32', arch: 'x64'}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest Windows x64 build"
+                data-download-platform='["win32"]'
+                data-download-arch='["x64", "arm64"]'
+            >
+                x64 (installer) (.exe) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'win32', arch: 'ia32'}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest Windows ia32 build"
+                data-download-platform='["win32"]'
+                data-download-arch='["ia32", "arm"]'
+            ><!-- REVIEW: Maybe Windows armv7l should not be here, it should only be here if it actually does have a translation layer to run ia32 apps. -->
+                ia32 (installer) (.exe) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+        </div>
+        <div>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'win32', arch: 'x64', portable: true}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest portable Windows x64 build"
+            >
+                x64 (portable) (.zip)
+            </button>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'win32', arch: 'ia32', portable: true}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest portable Windows ia32 build"
+            ><!-- REVIEW: Maybe Windows armv7l should not be here, it should only be here if it actually does have a translation layer to run ia32 apps. -->
+                ia32 (portable) (.zip)
+            </button>
+        </div>
+    </Card>
+    <Card title="Linux" class="release-card">
+        <div>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'linux', arch: 'x64', linuxBaseDistro: 'deb'}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest Debian x64 build"
+                data-download-platform='["linux"]'
+                data-download-arch='["x64"]'
+                data-download-linux-base-distro='["deb"]'
+            >
+                x64 (installer) (.deb) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'linux', arch: 'arm64', linuxBaseDistro: 'deb'}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest Debian ARM64 build"
+                data-download-platform='["linux"]'
+                data-download-arch='["arm64"]'
+                data-download-linux-base-distro='["deb"]'
+            >
+                ARM64 (installer) (.deb) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+        </div>
+        <div>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'linux', arch: 'arm', linuxBaseDistro: 'deb'}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest Debian ARM32 build"
+                data-download-platform='["linux"]'
+                data-download-arch='["arm"]'
+                data-download-linux-base-distro='["deb"]'
+            >
+                ARM32 (installer) (.deb) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'linux', arch: 'x64', linuxBaseDistro: 'rpm'}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest Red Hat/SUSE x64 build"
+                data-download-platform='["linux"]'
+                data-download-arch='["x64"]'
+                data-download-linux-base-distro='["rpm"]'
+            >
+                x64 (installer) (.rpm) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+        </div>
+        <div>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'linux', arch: 'arm64', linuxBaseDistro: 'rpm'}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest Red Hat/SUSE ARM64 build"
+                data-download-platform='["linux"]'
+                data-download-arch='["arm64"]'
+                data-download-linux-base-distro='["rpm"]'
+            >
+                ARM64 (installer) (.rpm) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'linux', arch: 'arm', linuxBaseDistro: 'rpm'}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest Red Hat/SUSE ARM32 build"
+                data-download-platform='["linux"]'
+                data-download-arch='["arm"]'
+                data-download-linux-base-distro='["rpm"]'
+            >
+                ARM32 (installer) (.rpm) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+        </div>
+        <div>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'linux', arch: 'x64', linuxBaseDistro: 'other', portable: true}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest portable Linux x64 build"
+                data-download-platform='["linux"]'
+                data-download-arch='["x64"]'
+                data-download-linux-base-distro='["other"]'
+            >
+                x64 (portable) (.zip) (all distros) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'linux', arch: 'arm64', linuxBaseDistro: 'other', portable: true}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest portable Linux ARM64 build"
+                data-download-platform='["linux"]'
+                data-download-arch='["arm64"]'
+                data-download-linux-base-distro='["other"]'
+            >
+                ARM64 (portable) (.zip) (all distros) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+        </div>
+        <div>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'linux', arch: 'arm', linuxBaseDistro: 'other', portable: true}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest portable Linux ARM32 build"
+                data-download-platform='["linux"]'
+                data-download-arch='["arm"]'
+                data-download-linux-base-distro='["other"]'
+            >
+                ARM32 (portable) (.zip) (all distros) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+        </div>
+    </Card>
+    <Card title="macOS" class="release-card">
+        <div>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'darwin', arch: 'x64'}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest macOS x64 build"
+                data-download-platform='["darwin"]'
+                data-download-arch='["x64", "arm64"]'
+            >
+                x64 (Intel) (installer) (.dmg) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'darwin', arch: 'arm64'}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest macOS ARM64 build"
+                data-download-platform='["darwin"]'
+                data-download-arch='["arm64"]'
+            >
+                ARM64 (Apple Silicon) (installer) (.dmg) <span class="show-on-matching-device"><br />(For your device)</span>
+            </button>
+        </div>
+        <div>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'darwin', arch: 'x64', portable: true}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest portable macOS x64 build"
+            >
+                x64 (Intel) (portable) (.zip)
+            </button>
+            <button
+                class="button platform-specific-download-button"
+                type="button"
+                onclick="(async () => {const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', platform: 'darwin', arch: 'arm64', portable: true}); if (!releaseInfo) {console.warn('No release info found.'); return;}; triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name)})()"
+                title="Download latest portable macOS ARM64 build"
+            >
+                ARM64 (Apple Silicon) (portable) (.zip)
+            </button>
+        </div>
+    </Card>
+</CardGrid>
+
 ## Finding the Download
 
 > [!TIP]

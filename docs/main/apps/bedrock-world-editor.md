@@ -11,6 +11,8 @@ mentions:
     - 8Crafter
 ---
 
+<template-WorkInProgress />
+
 <img src="/assets/images/icons/missing_pack_icon.png" alt="Bedrock World Editor Cover Art" title="Bedrock World Editor Cover Art">
 
 <br>

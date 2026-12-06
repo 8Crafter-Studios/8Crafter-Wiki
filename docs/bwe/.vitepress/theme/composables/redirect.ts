@@ -1,6 +1,15 @@
 import { onBeforeMount } from "vue";
 import { useRouter } from "vitepress";
 import useData from "./data";
+import * as uapEnums from "ua-parser-js/enums";
+
+// This is defined globally for use in non-vitepress scripts, like wiki_page_functions.js.
+Object.defineProperty(globalThis, "uapEnums", {
+    value: uapEnums,
+    writable: false,
+    configurable: true,
+    enumerable: true,
+});
 
 export default function useRedirect(): void {
     const { theme } = useData();
@@ -23,4 +32,13 @@ export default function useRedirect(): void {
 
     onBeforeMount(redirect);
     router.onBeforeRouteChange = redirect;
+    globalThis.vitepressInitialRoutePath = router.route.path;
+    window.dispatchEvent(
+        new CustomEvent("vitepressRedirectInitialized", {
+            detail: { to: router.route.path },
+        })
+    );
+    router.onAfterRouteChange = (to: string): void => {
+        window.dispatchEvent(new CustomEvent("vitepressOnAfterRouteChange", { detail: { to } }));
+    };
 }

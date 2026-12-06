@@ -1,9 +1,11 @@
 :root {
     --bg-color: rgb(216, 216, 216);
     --light-bg-color: rgb(223, 223, 223);
+    --green-bg-color: rgb(0, 223, 0);
     --nav-bg-color: rgba(240, 240, 240, 0.8);
     --border-color: hsl(240, 4%, 80%);
     --border-hover-color: hsl(240, 4%, 65%);
+    --green-border-color: rgb(0, 199, 0);
     --header-height: 56px;
     --sidebar-width: 270px;
     --outline-width: 300px;
@@ -19,9 +21,11 @@
 .dark {
     --bg-color: rgb(18, 18, 18);
     --light-bg-color: rgb(23, 23, 23);
+    --green-bg-color: rgb(0, 69, 0);
     --nav-bg-color: rgb(24, 24, 24, 0.8);
     --border-color: hsl(240, 4%, 15%);
     --border-hover-color: hsl(240, 4%, 30%);
+    --green-border-color: rgb(0, 111, 0);
 
     color: #fff;
 
@@ -34,9 +38,11 @@
 .blue_dark {
     --bg-color: rgb(0, 61, 110);
     --light-bg-color: rgb(0, 66, 115);
+    --green-bg-color: rgb(0, 115, 0);
     --nav-bg-color: rgb(0, 67, 116, 0.8);
     --border-color: rgb(0, 82, 132);
-    --border-color: rgb(0, 129, 209);
+    --border-hover-color: rgb(0, 129, 209);
+    --green-border-color: rgb(0, 82, 0);
 
     color: #87ceeb;
 
