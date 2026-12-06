@@ -1,3 +1,4 @@
+// REVIEW: Make sure this works after navigation.
 /* eslint-disable @typescript-eslint/no-unused-vars */
 function waitForjQueryLoad() {
     if (window.jQuery) {
