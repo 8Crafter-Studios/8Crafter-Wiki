@@ -36,12 +36,16 @@ export default function useRedirect(): void {
     onMounted((): void => {
         globalThis.__downloadingPageHydrated = true;
     });
-    window.dispatchEvent(
-        new CustomEvent("vitepressRedirectInitialized", {
-            detail: { to: router.route.path },
-        })
-    );
-    router.onAfterRouteChange = (to: string): void => {
-        window.dispatchEvent(new CustomEvent("vitepressOnAfterRouteChange", { detail: { to } }));
-    };
+    if (!import.meta.env.SSR) {
+        window.dispatchEvent(
+            new CustomEvent("vitepressRedirectInitialized", {
+                detail: { to: router.route.path },
+            })
+        );
+        router.onAfterRouteChange = (to: string): void => {
+            window.dispatchEvent(
+                new CustomEvent("vitepressOnAfterRouteChange", { detail: { to } })
+            );
+        };
+    }
 }

@@ -8,17 +8,18 @@ mentions:
 ---
 
 <script setup>
-    import { onMounted } from 'vue'
+    import { onMounted } from "vue";
 
     onMounted(() => {
-        if (typeof window.markDeviceSpecificDownloadButtons === 'function') {
-            window.markDeviceSpecificDownloadButtons()
+        if (typeof window.markDeviceSpecificDownloadButtons === "function") {
+            window.markDeviceSpecificDownloadButtons();
         }
-    })
+    });
+
     async function downloadBWERelease(options) {
-        const releaseInfo = await findReleaseAsset({owner: '8Crafter-Studios', repo: 'Bedrock-World-Editor', ...options});
+        const releaseInfo = await findReleaseAsset({owner: "8Crafter-Studios", repo: "Bedrock-World-Editor", ...options});
         if (!releaseInfo) {
-            console.warn('No release info found.');
+            console.warn("No release info found.");
             return;
         };
         triggerDownload(releaseInfo.asset.url, releaseInfo.asset.name);
