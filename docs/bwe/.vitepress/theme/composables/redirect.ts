@@ -1,4 +1,4 @@
-import { onBeforeMount } from "vue";
+import { onBeforeMount, onMounted } from "vue";
 import { useRouter } from "vitepress";
 import useData from "./data";
 import * as uapEnums from "ua-parser-js/enums";
@@ -33,6 +33,9 @@ export default function useRedirect(): void {
     onBeforeMount(redirect);
     router.onBeforeRouteChange = redirect;
     globalThis.vitepressInitialRoutePath = router.route.path;
+    onMounted((): void => {
+        globalThis.__downloadingPageHydrated = true;
+    });
     window.dispatchEvent(
         new CustomEvent("vitepressRedirectInitialized", {
             detail: { to: router.route.path },
