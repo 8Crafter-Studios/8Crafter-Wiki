@@ -528,10 +528,4 @@ This lists the different file extensions of the releases and what platforms they
     align-items: center;
     justify-content: center;
 }
-
-/* Highlight matching device download button */
-.download-actions .button.matches-device {
-    background-color: var(--green-bg-color);
-    border-color: var(--green-border-color);
-}
 </style>
