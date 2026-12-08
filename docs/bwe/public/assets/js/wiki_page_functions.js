@@ -20,7 +20,7 @@ const uap = new UAParser();
 console.log("UAP result without client hints or feature check:", uap.getResult()); // DEBUG
 async function getUapResult() {
     let uapResult = uap.getResult();
-    const initialOs = uapResult.os.name;
+    const initialOs = uap.getResult().os;
     try {
         uapResult = await uapResult.withClientHints();
     } catch (e) {
@@ -112,7 +112,7 @@ async function findReleaseAsset({
     return null; // No matching asset found in any release
 }
 
-// Works in Chromium-based browsers, but not in Safari, it will return null in Safari.
+// Works in Chromium-based browsers and a few others, but not in Safari, it will return null in Safari.
 function detectMacArchFallback() {
     try {
         const canvas = document.createElement("canvas");
