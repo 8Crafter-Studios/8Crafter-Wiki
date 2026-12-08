@@ -20,6 +20,7 @@ const uap = new UAParser();
 console.log("UAP result without client hints or feature check:", uap.getResult()); // DEBUG
 async function getUapResult() {
     let uapResult = uap.getResult();
+    const initialOs = uapResult.os.name;
     try {
         uapResult = await uapResult.withClientHints();
     } catch (e) {
@@ -31,6 +32,9 @@ async function getUapResult() {
         console.log("UAP result with client hints and feature check:", uapResult); // DEBUG
     } catch (e) {
         console.error("Error getting UAP with feature check:", e);
+    }
+    if (initialOs.name && uapResult.os.name === "Linux" && initialOs.name !== "Linux") {
+        uapResult.os = initialOs;
     }
     return uapResult;
 }
