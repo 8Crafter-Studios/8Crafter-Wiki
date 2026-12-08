@@ -115,7 +115,11 @@ function detectMacArchFallback() {
         const gl = canvas.getContext("webgl") || canvas.getContext("webgl2");
         if (!gl) return null;
 
-        const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+        const debugInfo =
+            gl.getExtension("WEBGL_debug_renderer_info") ??
+            /** @type {WEBGL_debug_renderer_info | null} */ (
+                gl.getExtension("RENDERER") // Firefox
+            );
         const renderer =
             debugInfo ?
                 gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
