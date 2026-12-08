@@ -181,11 +181,11 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/changelogs/v1.2.1</loc>
+    <loc>https://wiki.8crafter.com/andexdb/changelogs/v1.2.2</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/changelogs/v1.2.2</loc>
+    <loc>https://wiki.8crafter.com/andexdb/changelogs/v1.2.1</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
@@ -757,10 +757,6 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-drain</loc>
-    <lastmod>2026-12-08</lastmod>
-  </url>
-  <url>
     <loc>https://wiki.8crafter.com/andexdb/commands-list/-dupeitem</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
@@ -769,15 +765,19 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-drain</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
     <loc>https://wiki.8crafter.com/andexdb/commands-list/-editorstickb</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-editorstickc</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-einvsee</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-einvsee</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-editorstickc</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
@@ -789,11 +789,11 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-enderchest</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-entityscaleversion</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-entityscaleversion</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-enderchest</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
@@ -805,19 +805,19 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-extinguish</loc>
-    <lastmod>2026-12-08</lastmod>
-  </url>
-  <url>
     <loc>https://wiki.8crafter.com/andexdb/commands-list/-extrafeaturessettings</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-fill</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-extinguish</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://wiki.8crafter.com/andexdb/commands-list/-fillillegal</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-fill</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
@@ -861,11 +861,11 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-givec</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-gma</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-gma</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-givec</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
@@ -885,11 +885,11 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-gmr</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-gms</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-gms</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-gmr</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
@@ -1017,11 +1017,11 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-jumpto</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-kick</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/-kick</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/-jumpto</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
@@ -1389,11 +1389,11 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/--cone</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/--copy</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/commands-list/--copy</loc>
+    <loc>https://wiki.8crafter.com/andexdb/commands-list/--cone</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
@@ -1933,11 +1933,11 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/other-features/no-ai-entities</loc>
+    <loc>https://wiki.8crafter.com/andexdb/other-features/particle-customization</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/other-features/particle-customization</loc>
+    <loc>https://wiki.8crafter.com/andexdb/other-features/no-ai-entities</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
@@ -2073,11 +2073,11 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/settings/advanced/manage-event-subscriptions</loc>
+    <loc>https://wiki.8crafter.com/andexdb/settings/extra-features/shop-system</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>https://wiki.8crafter.com/andexdb/settings/extra-features/shop-system</loc>
+    <loc>https://wiki.8crafter.com/andexdb/settings/advanced/manage-event-subscriptions</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
