@@ -49,7 +49,7 @@ export default <HeadConfig[]>[
     ["script", { src: "/bwe/assets/js/tabber.js" }],
     ["script", { src: "/bwe/assets/js/minetip.js" }],
     ["script", { src: "/bwe/assets/js/cached_animated_pack_icon_image_loader.js" }],
-    ["script", { src: "/bwe/assets/js/wiki_page_functions.js" }],
+    ["script", { src: "/bwe/assets/js/wiki_page_functions.js", type: "module" }],
     [
         "script",
         {},
