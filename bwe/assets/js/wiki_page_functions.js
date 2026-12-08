@@ -108,8 +108,34 @@ async function findReleaseAsset({
     return null; // No matching asset found in any release
 }
 
+// Works in Chromium-based browsers, but not in Safari, it will return null in Safari.
+function detectMacArchFallback() {
+    try {
+        const canvas = document.createElement("canvas");
+        const gl = canvas.getContext("webgl") || canvas.getContext("webgl2");
+        if (!gl) return null;
+
+        const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+        const renderer =
+            debugInfo ?
+                gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)
+            :   gl.getParameter(gl.RENDERER);
+
+        if (typeof renderer === "string") {
+            if (/Apple\sM\d+/i.test(renderer)) return "arm64";
+            if (/Intel|AMD|Radeon|NVIDIA/i.test(renderer)) return "x64";
+        }
+    } catch {
+        // Ignore WebGL blocked/disabled errors
+    }
+    return null;
+}
+
+const macOSArchDetectionFallback =
+    !uapResult.cpu.architecture && uapResult.os.name === "macOS" && detectMacArchFallback();
+
 function getDetectedDeviceDownloadInfo() {
-    if (!uapResult.os.name || !uapResult.cpu.architecture) {
+    if (!uapResult.os.name || !(uapResult.cpu.architecture ?? macOSArchDetectionFallback)) {
         return { platform: null, arch: null, linuxBaseDistro: null };
     }
 
@@ -232,7 +258,14 @@ function getDetectedDeviceDownloadInfo() {
             linuxBaseDistro = "other";
             break;
         case "macOS":
-            // TODO: Add a version check.
+            // if (
+            //     uapResult.os.version &&
+            //     uapResult.cpu.architecture &&
+            //     /^\d+(?:\.\d+)?$/.test(uapResult.os.version.split(".")[0]) &&
+            //     Number(uapResult.os.version.split(".")[0]) < 12
+            // )
+            //     return { platform: null, arch: null, linuxBaseDistro: null }; // Too old.
+            // REVIEW: Maybe uncomment this version check.
             platform = "darwin";
             break;
         case "Maemo":
@@ -333,21 +366,33 @@ function getDetectedDeviceDownloadInfo() {
             linuxBaseDistro = "other";
             break;
         case "Windows":
-            if (uapResult.os.version && /^\d+(?:\.\d+)?$/.test(uapResult) && Number(uapResult) < 10)
+            if (
+                uapResult.os.version &&
+                /^\d+(?:\.\d+)?$/.test(uapResult.os.version) &&
+                Number(uapResult.os.version) < 10
+            )
                 return { platform: null, arch: null, linuxBaseDistro: null }; // Too old.
             platform = "win32";
             break;
         case "Windows CE":
             return { platform: null, arch: null, linuxBaseDistro: null };
         case "Windows IoT":
-            if (uapResult.os.version && /^\d+(?:\.\d+)?$/.test(uapResult) && Number(uapResult) < 10)
+            if (
+                uapResult.os.version &&
+                /^\d+(?:\.\d+)?$/.test(uapResult.os.version) &&
+                Number(uapResult.os.version) < 10
+            )
                 return { platform: null, arch: null, linuxBaseDistro: null }; // Too old.
             platform = "win32";
             break;
         case "Windows Mobile":
             return { platform: null, arch: null, linuxBaseDistro: null };
         case "Windows Phone":
-            if (uapResult.os.version && /^\d+(?:\.\d+)?$/.test(uapResult) && Number(uapResult) < 10)
+            if (
+                uapResult.os.version &&
+                /^\d+(?:\.\d+)?$/.test(uapResult.os.version) &&
+                Number(uapResult.os.version) < 10
+            )
                 return { platform: null, arch: null, linuxBaseDistro: null }; // Too old.
             platform = "win32";
             break;
@@ -367,7 +412,7 @@ function getDetectedDeviceDownloadInfo() {
             console.warn("Unhandled OS:", uapResult.os.name);
             return { platform: null, arch: null, linuxBaseDistro: null };
     }
-    switch (uapResult.cpu.architecture) {
+    switch (uapResult.cpu.architecture ?? macOSArchDetectionFallback) {
         case "68k":
         case "alpha":
             return { platform: null, arch: null, linuxBaseDistro: null };
@@ -398,6 +443,7 @@ function getDetectedDeviceDownloadInfo() {
             arch = "ia32";
             break;
         case "amd64":
+        case "x64": // From macOS fallback arch.
             arch = "x64";
             break;
         default:
@@ -413,7 +459,7 @@ function markDeviceSpecificDownloadButtons() {
         console.warn("Missing OS name.");
         return;
     }
-    if (!uapResult.cpu.architecture) {
+    if (!(uapResult.cpu.architecture ?? macOSArchDetectionFallback)) {
         console.warn("Missing CPU architecture.");
         return;
     }
