@@ -57,10 +57,7 @@ const isLinuxDistroMatch = (tabDistro) => {
 };
 
 const isMacArchMatch = (tabArch) => {
-    if (detectedPlatform.value !== "darwin" || !detectedArch.value) return false;
-    if (tabArch === "x64") return ["x64", "arm64"].includes(detectedArch.value);
-    if (tabArch === "arm64") return detectedArch.value === "arm64";
-    return false;
+    return detectedPlatform.value === "darwin" && detectedArch.value === tabArch;
 };
 
 const linuxArchLabel = computed(() => {
@@ -293,6 +290,7 @@ NOTE: If you have a Mac with an Apple Silicon CPU, make sure you download the ar
   </Card>
 
   <!-- MACOS -->
+
   <Card title="macOS" class="release-card" :class="{ 'matches-device-card': detectedPlatform === 'darwin' }">
     <div class="download-tabs" role="tablist" aria-label="macOS Architecture">
       <button
