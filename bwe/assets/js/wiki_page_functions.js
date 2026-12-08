@@ -17,9 +17,24 @@ const uap = new UAParser();
 // Android ARM64 (tested browsers: none)
 // Android x86 (tested browsers: none)
 // Android x64 (tested browsers: none)
-const uapResult = uap.getResult();
-// uapResult.withClientHints // TODO
-console.log(uapResult); // DEBUG
+console.log("UAP result without client hints or feature check:", uap.getResult()); // DEBUG
+async function getUapResult() {
+    let uapResult = uap.getResult();
+    try {
+        uapResult = await uapResult.withClientHints();
+    } catch (e) {
+        console.log("UAP result with client hints:", uapResult); // DEBUG
+        console.error("Error getting UAP with client hints:", e);
+    }
+    try {
+        uapResult = await uapResult.withFeatureCheck();
+        console.log("UAP result with client hints and feature check:", uapResult); // DEBUG
+    } catch (e) {
+        console.error("Error getting UAP with feature check:", e);
+    }
+    return uapResult;
+}
+const uapResult = await getUapResult();
 
 /**
  * Finds the most recent GitHub release asset matching the requested platform, arch, and options.
@@ -93,54 +108,51 @@ async function findReleaseAsset({
     return null; // No matching asset found in any release
 }
 
-function markDeviceSpecificDownloadButtons() {
-    if (!uapResult.os.name) {
-        console.warn("Missing OS name.");
-        return;
+function getDetectedDeviceDownloadInfo() {
+    if (!uapResult.os.name || !uapResult.cpu.architecture) {
+        return { platform: null, arch: null, linuxBaseDistro: null };
     }
-    if (!uapResult.cpu.architecture) {
-        console.warn("Missing CPU architecture.");
-        return;
-    }
+
     /**
-     * @type {"win32" | "darwin" | "linux"}
+     * @type {"win32" | "darwin" | "linux" | null}
      */
-    let platform;
+    let platform = null;
     /**
-     * @type {"x64" | "arm64" | "ia32" | "arm"}
+     * @type {"x64" | "arm64" | "ia32" | "arm" | null}
      */
-    let arch;
+    let arch = null;
     /**
      * @type {"deb" | "rpm" | "other" | null}
      */
     let linuxBaseDistro = null;
+
     switch (
         /** @type {typeof uapEnums.OSName[keyof typeof uapEnums.OSName]} */ (uapResult.os.name)
     ) {
         case "AIX":
         case "GNU":
         case "QNX":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "SUSE":
             platform = "linux";
             linuxBaseDistro = "rpm";
             break;
         case "Amiga OS":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Android":
         case "Android-x86":
-            return; // TEMP: Just until Android is supported.
+            return { platform: null, arch: null, linuxBaseDistro: null }; // TEMP: Just until Android is supported.
         case "ArcaOS":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Arch":
             platform = "linux";
             linuxBaseDistro = "other";
             break;
         case "Bada":
         case "BeOS":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "BlackBerry":
-            return; // TEMP: Just until Android is supported.
+            return { platform: null, arch: null, linuxBaseDistro: null }; // TEMP: Just until Android is supported.
         case "CentOS":
             platform = "linux";
             linuxBaseDistro = "rpm";
@@ -151,23 +163,23 @@ function markDeviceSpecificDownloadButtons() {
             break;
         case "Chromecast":
         case "Chromecast Android":
-            return; // TEMP: Just until Android is supported.
+            return { platform: null, arch: null, linuxBaseDistro: null }; // TEMP: Just until Android is supported.
         case "Chromecast Fuchsia":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Chromecast Linux":
             platform = "linux";
             linuxBaseDistro = "other";
             break;
         case "Chromecast SmartSpeaker":
         case "Contiki":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Debian":
         case "Deepin":
             platform = "linux";
             linuxBaseDistro = "deb";
             break;
         case "DragonFly":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "elementary OS":
             platform = "linux";
             linuxBaseDistro = "deb";
@@ -179,21 +191,21 @@ function markDeviceSpecificDownloadButtons() {
         case "Firefox OS":
         case "FreeBSD":
         case "Fuchsia":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Gentoo":
             platform = "linux";
             linuxBaseDistro = "other";
             break;
         case "GhostBSD":
         case "Haiku":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "HarmonyOS":
-            return; // TEMP: Just until Android is supported.
+            return { platform: null, arch: null, linuxBaseDistro: null }; // TEMP: Just until Android is supported.
         case "HP-UX":
         case "Hurd":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "iOS":
-            return; // TEMP: Just until iOS is supported.
+            return { platform: null, arch: null, linuxBaseDistro: null }; // TEMP: Just until iOS is supported.
         case "Joli":
             platform = "linux";
             linuxBaseDistro = "deb";
@@ -241,7 +253,7 @@ function markDeviceSpecificDownloadButtons() {
             linuxBaseDistro = "rpm";
             break;
         case "Minix":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Mint":
             platform = "linux";
             linuxBaseDistro = "deb";
@@ -257,7 +269,7 @@ function markDeviceSpecificDownloadButtons() {
         case "OS/2":
         case "Palm":
         case "PC-BSD":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "PCLinuxOS":
             platform = "linux";
             linuxBaseDistro = "rpm";
@@ -265,7 +277,7 @@ function markDeviceSpecificDownloadButtons() {
         case "Pico":
         case "Plan9":
         case "PlayStation":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Raspbian":
             platform = "linux";
             linuxBaseDistro = "deb";
@@ -276,7 +288,7 @@ function markDeviceSpecificDownloadButtons() {
             break;
         case "RIM Tablet OS":
         case "RISC OS":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Sabayon":
             platform = "linux";
             linuxBaseDistro = "other";
@@ -287,14 +299,14 @@ function markDeviceSpecificDownloadButtons() {
             break;
         case "SerenityOS":
         case "Series40":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Slackware":
             platform = "linux";
             linuxBaseDistro = "other";
             break;
         case "Solaris":
         case "Symbian":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Tizen":
             platform = "linux";
             linuxBaseDistro = "rpm";
@@ -308,41 +320,41 @@ function markDeviceSpecificDownloadButtons() {
             linuxBaseDistro = "other";
             break;
         case "Unix":
-            return; // REVIEW
+            return { platform: null, arch: null, linuxBaseDistro: null }; // REVIEW
         case "VectorLinux":
         case "Vega OS":
             platform = "linux";
             linuxBaseDistro = "other";
             break;
         case "watchOS":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "WebOS":
             platform = "linux";
             linuxBaseDistro = "other";
             break;
         case "Windows":
             if (uapResult.os.version && /^\d+(?:\.\d+)?$/.test(uapResult) && Number(uapResult) < 10)
-                return; // Too old.
+                return { platform: null, arch: null, linuxBaseDistro: null }; // Too old.
             platform = "win32";
             break;
         case "Windows CE":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Windows IoT":
             if (uapResult.os.version && /^\d+(?:\.\d+)?$/.test(uapResult) && Number(uapResult) < 10)
-                return; // Too old.
+                return { platform: null, arch: null, linuxBaseDistro: null }; // Too old.
             platform = "win32";
             break;
         case "Windows Mobile":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Windows Phone":
             if (uapResult.os.version && /^\d+(?:\.\d+)?$/.test(uapResult) && Number(uapResult) < 10)
-                return; // Too old.
+                return { platform: null, arch: null, linuxBaseDistro: null }; // Too old.
             platform = "win32";
             break;
         case "Windows RT":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "Xbox":
-            return; // Can run Windows apps, but only UWP.
+            return { platform: null, arch: null, linuxBaseDistro: null }; // Can run Windows apps, but only UWP.
         case "Xubuntu":
             platform = "linux";
             linuxBaseDistro = "deb";
@@ -353,12 +365,12 @@ function markDeviceSpecificDownloadButtons() {
             break;
         default:
             console.warn("Unhandled OS:", uapResult.os.name);
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
     }
     switch (uapResult.cpu.architecture) {
         case "68k":
         case "alpha":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "arm":
             arch = "arm";
             break;
@@ -373,15 +385,15 @@ function markDeviceSpecificDownloadButtons() {
         case "ia64":
         case "irix":
         case "irix64":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "mips":
-            return; // Supported by NodeJS, but not the app.
+            return { platform: null, arch: null, linuxBaseDistro: null }; // Supported by NodeJS, but not the app.
         case "mips64":
         case "pa-risc":
         case "ppc":
         case "sparc":
         case "sparc64":
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
         case "ia32":
             arch = "ia32";
             break;
@@ -390,8 +402,24 @@ function markDeviceSpecificDownloadButtons() {
             break;
         default:
             console.warn("Unhandled architecture:", uapResult.cpu.architecture);
-            return;
+            return { platform: null, arch: null, linuxBaseDistro: null };
     }
+
+    return { platform, arch, linuxBaseDistro };
+}
+
+function markDeviceSpecificDownloadButtons() {
+    if (!uapResult.os.name) {
+        console.warn("Missing OS name.");
+        return;
+    }
+    if (!uapResult.cpu.architecture) {
+        console.warn("Missing CPU architecture.");
+        return;
+    }
+
+    const downloadInfo = getDetectedDeviceDownloadInfo();
+
     for (const button of /** @type {NodeListOf<HTMLButtonElement>} */ (
         document.querySelectorAll("button.platform-specific-download-button")
     )) {
@@ -401,19 +429,21 @@ function markDeviceSpecificDownloadButtons() {
                 const downloadPlatform = /** @type {string[]} */ (
                     JSON.parse(button.dataset.downloadPlatform)
                 );
-                if (!downloadPlatform.includes(platform)) continue;
+                if (!downloadPlatform.includes(downloadInfo.platform)) continue;
             }
             if (button.dataset.downloadArch) {
                 const downloadArch = /** @type {string[]} */ (
                     JSON.parse(button.dataset.downloadArch)
                 );
-                if (!downloadArch.includes(arch)) continue;
+                if (!downloadArch.includes(downloadInfo.arch)) continue;
             }
             if (button.dataset.downloadLinuxBaseDistro) {
                 const downloadLinuxBaseDistro = /** @type {string[]} */ (
                     JSON.parse(button.dataset.downloadLinuxBaseDistro)
                 );
-                if (!downloadLinuxBaseDistro.includes(linuxBaseDistro ?? "other")) continue;
+                if (!downloadLinuxBaseDistro.includes(downloadInfo.linuxBaseDistro ?? "other")) {
+                    continue;
+                }
             }
             button.classList.add("matches-device");
         } catch (e) {
@@ -422,22 +452,22 @@ function markDeviceSpecificDownloadButtons() {
     }
 }
 
-if (window.__downloadingPageHydrated) {
-    if (typeof window.vitepressInitialRoutePath === "string") {
-        if (window.vitepressInitialRoutePath === "/bwe/general/downloading") {
-            markDeviceSpecificDownloadButtons();
-        }
-    } else {
-        window.addEventListener(
-            "vitepressRedirectInitialized",
-            (/** @type {CustomEvent<{ to: string }>} */ event) => {
-                if (event.detail.to === "/bwe/general/downloading") {
-                    markDeviceSpecificDownloadButtons();
-                }
-            }
-        );
-    }
-}
+// if (window.__downloadingPageHydrated) {
+//     if (typeof window.vitepressInitialRoutePath === "string") {
+//         if (window.vitepressInitialRoutePath === "/bwe/general/downloading") {
+//             markDeviceSpecificDownloadButtons();
+//         }
+//     } else {
+//         window.addEventListener(
+//             "vitepressRedirectInitialized",
+//             (/** @type {CustomEvent<{ to: string }>} */ event) => {
+//                 if (event.detail.to === "/bwe/general/downloading") {
+//                     markDeviceSpecificDownloadButtons();
+//                 }
+//             }
+//         );
+//     }
+// }
 
 /**
  *
@@ -531,6 +561,12 @@ Object.defineProperties(window, {
     },
     markDeviceSpecificDownloadButtons: {
         value: markDeviceSpecificDownloadButtons,
+        writable: false,
+        configurable: false,
+        enumerable: true,
+    },
+    getDetectedDeviceDownloadInfo: {
+        value: getDetectedDeviceDownloadInfo,
         writable: false,
         configurable: false,
         enumerable: true,
