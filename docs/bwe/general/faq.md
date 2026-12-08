@@ -20,6 +20,8 @@ The app fully supports every version of Bedrock Edition, Pocket Edition, Educati
 
 <Spoiler title="What custom launchers can this app have built-in world paths for?">
 
+<!-- TODO: Make these all links. -->
+
 The custom launchers that this app can see worlds from without you needing to add the paths to the config manually include:
 
 -   Bedrock Launcher (Windows) (it can show worlds from all of your installations if you click the "Show more" button, otherwise it just shows the active installations)

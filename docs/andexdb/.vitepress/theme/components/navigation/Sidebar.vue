@@ -31,9 +31,12 @@ function toggleSection(id: string) {
         <ul v-if="links.length > 0 || (isMobile && theme.navigation.length > 0)">
             <template v-if="isMobile">
                 <li v-for="item in theme.navigation" :key="item.link" class="sidebar__link">
-                    <NavLink :link="item.link" :active-match="item.activeMatch">{{
-                        item.text
-                    }}</NavLink>
+                    <NavLink
+                        :link="item.link"
+                        :active-match="item.activeMatch"
+                        :target="item.target"
+                        >{{ item.text }}</NavLink
+                    >
                 </li>
             </template>
             <SidebarLink v-for="link in links" :key="link.link" v-bind="link" />
